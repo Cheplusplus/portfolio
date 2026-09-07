@@ -64,6 +64,60 @@ const Container = () => {
         <h2 className={styles.profile_heading2}>EXPERIENCE</h2>
         <ul className={styles.experience_list}>
           <li>
+            <h3 className={styles.experience_heading}>MATEQ.AI</h3>
+            <ul className={styles.list}>
+              <li>
+                <p className={styles.profile_text}>Served as a primary engineer architecting, developing, and launching the Mateq.ai platform, delivering a production-ready SaaS product with a lean development team.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Pioneered AI-driven development workflows that dramatically increased engineering output, enabling enterprise-grade feature delivery with minimal resources.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Led the design and implementation of the full-stack architecture, spanning user-facing interfaces (React, Vite), backend services (Supabase), integrations (GTM), and data infrastructure (Postgres).</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Built scalable, maintainable systems and development processes supporting rapid iteration, continuous deployment, and ongoing product growth.</p>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <h3 className={styles.experience_heading}>TPC PERFORMANCE CENTRE</h3>
+            <ul className={styles.list}>
+              <li>
+                <p className={styles.profile_text}>Developed and maintained dynamic front-end features using React and JavaScript, ensuring responsive and intuitive user experiences.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Built and deployed serverless back-end functions using Firebase, optimizing performance and scalability.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Designed and implemented the company&apos;s payment gateway and accounts management system, enabling secure transactions and automated billing.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Integrated and managed cloud databases supporting the platform&apos;s core services.</p>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <h3 className={styles.experience_heading}>FREELANCE</h3>
+            <ul className={styles.list}>
+              <li>
+                <p className={styles.profile_text}>Worked as a full-stack developer and technical consultant, scoping, building, and launching small-scale web apps end-to-end from requirements through post-launch maintenance.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Built responsive front-ends in React, Next.js, and TypeScript, applying SSR and SEO fundamentals to boost search visibility.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Delivered back-ends on Postgres and Supabase (auth, serverless functions) and Django REST APIs for heavier server-side logic, plus third-party integrations including payment gateways and transactional email.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Independently designed and built platybooks.com, an invoicing and CRM SaaS with live card payment processing.</p>
+              </li>
+              <li>
+                <p className={styles.profile_text}>Handled direct client liaison: scoping, quoting, and managing change requests for non-technical stakeholders.</p>
+              </li>
+            </ul>
+          </li>
+          <li>
             <h3 className={styles.experience_heading}>CODESPACE ACADEMY</h3>
             <ul className={styles.list}>
               <li>
