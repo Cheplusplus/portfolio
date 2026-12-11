@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Demo playground routes are intentionally excluded from search indexes
+Disallow: /checkout
+Disallow: /countdown-timer
+Disallow: /tictactoe
+
+Sitemap: https://cheovermeyer.com/sitemap.xml

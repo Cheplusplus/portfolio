@@ -5,7 +5,7 @@ import App from "./App.tsx";
 import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./pages/Home.tsx";
 import Projects from "./pages/Projects.tsx";
-import { Analytics } from "@vercel/analytics/react";
+import NotFound from "./pages/NotFound.tsx";
 import ProfileContainer from "./components/Profile/Container.tsx";
 import CountDownContainer from "./components/Countdown/Container.tsx";
 import PaymentContainer from "./components/PaymentForm/Container.tsx";
@@ -23,9 +23,9 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/tictactoe" element={<GameContainer />} />
           </Route>
           <Route path="projects" element={<Projects />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-      <Analytics />
     </BrowserRouter>
   </StrictMode>
 );

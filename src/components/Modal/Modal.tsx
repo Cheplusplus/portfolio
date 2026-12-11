@@ -1,19 +1,35 @@
-import { JSX } from "react";
+import { JSX, useEffect } from "react";
 import styles from "./modal.module.css";
 import { motion } from "motion/react";
+import { X } from "lucide-react";
 
 type ModalProps = {
   closeModal: () => void;
   children: JSX.Element | JSX.Element[] | null;
 };
 const Modal = ({ closeModal, children }: ModalProps) => {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [closeModal]);
+
   return (
-    <motion.div initial={{ right: "-100vw" }} animate={{ right: 0 }} exit={{ right: "100vw" }} className={styles.modal_container}>
-      <div className="flex-item">
-        <button className="menu-icon" onClick={closeModal}>
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path d="M160 448a32 32 0 01-32-32V160.064a32 32 0 0132-32h256a32 32 0 0132 32V416a32 32 0 01-32 32H160zm448 0a32 32 0 01-32-32V160.064a32 32 0 0132-32h255.936a32 32 0 0132 32V416a32 32 0 01-32 32H608zM160 896a32 32 0 01-32-32V608a32 32 0 0132-32h256a32 32 0 0132 32v256a32 32 0 01-32 32H160zm448 0a32 32 0 01-32-32V608a32 32 0 0132-32h255.936a32 32 0 0132 32v256a32 32 0 01-32 32H608z" />
-          </svg>
+    <motion.div
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className={styles.modal_container}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+    >
+      <div className={styles.modal_header}>
+        <button className="icon-button" onClick={closeModal} aria-label="Close menu">
+          <X size={20} />
         </button>
       </div>
       {children}

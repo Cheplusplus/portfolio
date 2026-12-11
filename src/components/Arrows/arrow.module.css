@@ -9,6 +9,8 @@
   z-index: 0;
   background: linear-gradient(270deg, var(--arrow-container) 0%, rgba(255, 255, 255, 0) 100%);
   cursor: pointer;
+  border: 0;
+  padding: 0;
 }
 
 .arrow_container_left {
@@ -22,6 +24,8 @@
   z-index: 0;
   background: linear-gradient(90deg, var(--arrow-container) 0%, rgba(255, 255, 255, 0) 100%);
   cursor: pointer;
+  border: 0;
+  padding: 0;
 }
 
 .arrow_container_right:hover {
@@ -44,6 +48,19 @@
   left: 0;
   width: clamp(100px, 5vw + 10px, 300px);
   z-index: 99;
+}
+
+.arrow_right path,
+.arrow_left path {
+  fill: var(--text-primary);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, fill 0.2s ease;
+}
+
+.arrow_container_right:hover .arrow_right path,
+.arrow_container_left:hover .arrow_left path {
+  fill: var(--accent);
+  opacity: 1;
 }
 
 @media (max-width: 1200px) {

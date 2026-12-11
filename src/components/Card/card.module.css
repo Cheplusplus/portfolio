@@ -1,46 +1,65 @@
-.card_left {
+.card_left,
+.card_right {
   position: relative;
-  margin-right: auto;
-  min-width: 0px;
-  width: 90%;
+  width: 100%;
   height: fit-content;
   border: 1px solid var(--border);
-  border-left: 0;
-  border-radius: 0px 15px 15px 0px;
-  background: linear-gradient(270deg, var(--card-bg) 0%, rgba(255, 255, 255, 0) 100%);
-  padding: 3rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, var(--card-bg-strong) 0%, var(--card-bg) 100%);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: var(--shadow-card);
+  padding: clamp(20px, 2.6vw, 34px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  box-shadow: var(--shadow-right);
   gap: 1rem;
   color: var(--text-primary);
-  flex-wrap: wrap;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card_right {
-  position: relative;
-  margin-left: auto;
-  width: 90%;
-  height: fit-content;
-  border: 1px solid var(--border);
-  border-right: 0;
-  border-radius: 15px 0px 0px 15px;
-  display: flex;
-  flex-direction: column;
+.card_left::before,
+.card_right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  pointer-events: none;
+}
 
-  background: linear-gradient(90deg, var(--card-bg) 0%, rgba(255, 255, 255, 0) 100%);
-  box-shadow: var(--shadow-left);
-  padding: 2rem;
-  gap: 1rem;
-  flex-wrap: wrap;
-  color: var(--text-primary);
+.card_left:hover,
+.card_right:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card), var(--shadow-soft);
 }
 
 .flex_row {
   flex-direction: row;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.card_left.flex_row {
+  flex-direction: row-reverse;
 }
 
 .isCenter {
   align-items: center;
+}
+
+@media (max-width: 800px) {
+  .flex_row,
+  .card_left.flex_row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .isCenter {
+    align-items: stretch;
+  }
 }

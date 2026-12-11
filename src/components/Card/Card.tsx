@@ -10,7 +10,12 @@ type CardProps = {
 };
 const Card = ({ isLeft = false, children, isRow, isCenter }: CardProps) => {
   return (
-    <motion.div initial={{ x: isLeft ? "-60px" : "60px" }} animate={{ x: 0 }} className={`${!isLeft ? styles.card_right : styles.card_left} ${isRow ? styles.flex_row : null} ${isCenter ? styles.isCenter : null}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className={`${!isLeft ? styles.card_right : styles.card_left} ${isRow ? styles.flex_row : null} ${isCenter ? styles.isCenter : null}`}
+    >
       {children}
     </motion.div>
   );

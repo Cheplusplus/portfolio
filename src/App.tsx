@@ -1,15 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import Header from "./components/Header/Header";
 import { NavLink, Outlet } from "react-router";
 import bg_light from "./assets/layered-peaks-haikei(2).svg";
 import bg_dark from "./assets/layered-peaks-haikei(1).svg";
 import Modal from "./components/Modal/Modal";
+import Seo from "./components/Seo/Seo";
 import { AnimatePresence } from "motion/react";
+import { Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
 
 function App() {
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("dark");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
+    const stored = typeof window !== "undefined" ? localStorage.getItem("che-theme") : null;
+    if (stored === "light" || stored === "dark") return stored;
+    return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  });
   const [modalOpen, setModalOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (theme === "light" || theme === "dark") localStorage.setItem("che-theme", theme);
+  }, [theme]);
 
   const openModal = () => {
     setModalOpen(true);
@@ -18,48 +28,68 @@ function App() {
 
   return (
     <div
+      className="app-background"
       style={{
         backgroundImage: `url("${theme === "light" ? bg_light : bg_dark}")`,
-        backgroundSize: "cover",
-        minHeight: "100vh",
       }}
     >
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div data-theme={theme} id="container">
-        <Header setTheme={setTheme} openModal={openModal} />
+        <Header theme={theme} setTheme={setTheme} openModal={openModal} />
 
-        <AnimatePresence>
-          {modalOpen && (
-            <Modal closeModal={closeModal}>
-              <div className="flex-item">
-                <nav className="nav-container-modal">
-                  <li>
-                    <NavLink to={"/"} onClick={closeModal}>
-                      Home
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink to={"projects"} onClick={closeModal}>
-                      Projects
-                    </NavLink>
-                  </li>
-                  {/* <li>
-            <NavLink to={"contact"}>Contact</NavLink>
-          </li> */}
-                  <li>
-                    <button id="theme-toggle-modal" onClick={() => setTheme((theme) => (theme === "dark" ? "light" : "dark"))}>
-                      <svg className="theme-toggle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-labelledby="nightModeIconTitle">
-                        <title id="nightModeIconTitle">Night Mode</title> <path d="M15.899 12.899a4 4 0 0 1-4.797-4.797A4.002 4.002 0 0 0 12 16c1.9 0 3.49-1.325 3.899-3.101z" /> <path d="M12 5V3M12 21v-2" />
-                        <path d="M5 12H2h3zM22 12h-3 3zM16.95 7.05L19.07 4.93 16.95 7.05zM4.929 19.071L7.05 16.95 4.93 19.07zM16.95 16.95l2.121 2.121-2.121-2.121zM4.929 4.929L7.05 7.05 4.93 4.93z" />
-                      </svg>
-                    </button>
-                  </li>
-                </nav>
-              </div>
-            </Modal>
-          )}
-        </AnimatePresence>
-        <Outlet />
+        <main id="main-content">
+          <AnimatePresence>
+            {modalOpen && (
+              <Modal closeModal={closeModal}>
+                <div className="modal-content">
+                  <span className="modal-brand">Menu</span>
+                  <ul className="nav-container-modal" aria-label="Mobile navigation">
+                    <li>
+                      <NavLink to={"/"} end onClick={closeModal}>
+                        Home
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink to={"projects"} onClick={closeModal}>
+                        Projects
+                      </NavLink>
+                    </li>
+                    <li>
+                      <button id="theme-toggle-modal" onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}>
+                        {theme === "dark" ? <Sun className="theme-toggle" /> : <Moon className="theme-toggle" />}
+                        {theme === "dark" ? "Light mode" : "Dark mode"}
+                      </button>
+                    </li>
+                  </ul>
+                  <a className="modal-contact" href="mailto:chephoto@rocketmail.com">
+                    chephoto@rocketmail.com
+                  </a>
+                </div>
+              </Modal>
+            )}
+          </AnimatePresence>
+          <Outlet />
+        </main>
+
+        <footer className="site-footer">
+          <span>© {new Date().getFullYear()} Che Overmeyer</span>
+          <span className="mono">REACT · TYPESCRIPT · TAILWIND</span>
+          <nav aria-label="Contact links" style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <a href="mailto:chephoto@rocketmail.com" aria-label="Email Che Overmeyer">
+              <Mail size={17} />
+            </a>
+            <a href="https://github.com/Cheplusplus" target="_blank" rel="me noopener noreferrer" aria-label="Che Overmeyer on GitHub">
+              <Github size={17} />
+            </a>
+            <a href="https://www.linkedin.com/in/che-overmeyer-1632a394/" target="_blank" rel="me noopener noreferrer" aria-label="Che Overmeyer on LinkedIn">
+              <Linkedin size={17} />
+            </a>
+          </nav>
+        </footer>
       </div>
+      <Seo />
     </div>
   );
 }

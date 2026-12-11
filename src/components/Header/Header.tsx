@@ -1,15 +1,17 @@
 import { NavLink } from "react-router";
+import { Menu, Moon, Sun } from "lucide-react";
 import "./header.css";
 
 type HeaderProps = {
+  theme: "light" | "dark" | "system";
   setTheme: React.Dispatch<React.SetStateAction<"light" | "dark" | "system">>;
   openModal: () => void;
 };
-const Header = ({ setTheme, openModal }: HeaderProps) => {
+const Header = ({ theme, setTheme, openModal }: HeaderProps) => {
   return (
-    <div className="header-container">
+    <header className="header-container">
       <div className="logo flex-item">
-        <svg y="0" x="0" viewBox="0 0 815 171" data-id="lg_osGD8ZuVNgxV2h5Bb1" data-version="2" xmlSpace="preserve">
+        <svg y="0" x="0" viewBox="0 0 815 171" data-id="lg_osGD8ZuVNgxV2h5Bb1" data-version="2" xmlSpace="preserve" role="img" aria-label="Che Overmeyer">
           <rect fill="transparent" height="100%" width="100%" />
           <path
             d="M318.675 78.945q-8.27 0-14.95-3.45-6.68-3.44-10.6-10.28-3.92-6.83-3.92-17.01.1-10.07 3.92-17.01 3.82-6.95 10.6-10.5 6.78-3.55 15.37-3.55 7.74 0 13.46 2.81 5.73 2.81 9.28 7.79 3.55 4.98 4.71 11.66h-9.11q-.85-5.09-3.61-8.16-2.75-3.07-6.62-4.45-3.87-1.38-8.11-1.38-10.07 0-15.58 5.78-5.51 5.77-5.51 16.48 0 11.24 5.4 17.12 5.41 5.88 15.37 5.88 4.67 0 8.64-1.48 3.98-1.49 6.73-4.61 2.76-3.13 3.61-8.11h9.22q-1.17 6.57-4.72 11.66t-9.43 7.95q-5.89 2.86-14.15 2.86"
@@ -54,37 +56,36 @@ const Header = ({ setTheme, openModal }: HeaderProps) => {
         </svg>
       </div>
       <div className="flex-item">
-        <nav className="nav-container">
-          <li>
-            <NavLink to={"/"}>Home</NavLink>
-          </li>
-          <li>
-            <NavLink to={"projects"}>Projects</NavLink>
-          </li>
-          {/* <li>
-            <NavLink to={"contact"}>Contact</NavLink>
-          </li> */}
-          <li>
-            <button id="theme-toggle" onClick={() => setTheme((theme) => (theme === "dark" ? "light" : "dark"))}>
-              <svg className="theme-toggle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-labelledby="nightModeIconTitle">
-                <title id="nightModeIconTitle">Night Mode</title> <path d="M15.899 12.899a4 4 0 0 1-4.797-4.797A4.002 4.002 0 0 0 12 16c1.9 0 3.49-1.325 3.899-3.101z" /> <path d="M12 5V3M12 21v-2" />
-                <path d="M5 12H2h3zM22 12h-3 3zM16.95 7.05L19.07 4.93 16.95 7.05zM4.929 19.071L7.05 16.95 4.93 19.07zM16.95 16.95l2.121 2.121-2.121-2.121zM4.929 4.929L7.05 7.05 4.93 4.93z" />
-              </svg>
-            </button>
-          </li>
+        <nav aria-label="Main navigation">
+          <ul className="nav-container">
+            <li>
+              <NavLink to={"/"} end>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to={"projects"}>Projects</NavLink>
+            </li>
+            <li>
+              <button
+                id="theme-toggle"
+                className="icon-button"
+                onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+                aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              >
+                {theme === "dark" ? <Sun /> : <Moon />}
+              </button>
+            </li>
+          </ul>
         </nav>
         <div className="flex-item">
-          <button className="menu-icon" onClick={openModal}>
-            <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-              <path
-                fill="#000000"
-                d="M160 448a32 32 0 01-32-32V160.064a32 32 0 0132-32h256a32 32 0 0132 32V416a32 32 0 01-32 32H160zm448 0a32 32 0 01-32-32V160.064a32 32 0 0132-32h255.936a32 32 0 0132 32V416a32 32 0 01-32 32H608zM160 896a32 32 0 01-32-32V608a32 32 0 0132-32h256a32 32 0 0132 32v256a32 32 0 01-32 32H160zm448 0a32 32 0 01-32-32V608a32 32 0 0132-32h255.936a32 32 0 0132 32v256a32 32 0 01-32 32H608z"
-              />
-            </svg>
+          <button className="menu-icon" onClick={openModal} aria-label="Open menu">
+            <Menu size={20} />
           </button>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
